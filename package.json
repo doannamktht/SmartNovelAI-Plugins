@@ -1,0 +1,16 @@
+{
+  "name": "smartnovelai-plugins",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live-verified Vietnamese novel plugin repository for SmartNovelAI (Nekori API v3)",
+  "license": "MIT",
+  "scripts": {
+    "fetch": "node tools/fetch-upstream.mjs",
+    "generate": "node tools/template-generator.mjs",
+    "test:upstream": "node tools/live-tester.mjs upstream/nekori-vi reports/upstream_live_test.json",
+    "test:generated": "node tools/live-tester.mjs generated/vietnamese reports/generated_live_test.json",
+    "build": "node tools/build-repo.mjs",
+    "all": "npm run fetch && npm run generate && npm run test:upstream && npm run test:generated && npm run build"
+  }
+}
