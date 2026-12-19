@@ -60,12 +60,48 @@
     "apiVersion": 3
   },
   {
+    "id": "metruyencv",
+    "name": "MeTruyenCV",
+    "baseUrl": "https://metruyencv.com",
+    "lang": "Tiếng Việt",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/OWNER/SmartNovelAI-Plugins/main/plugins/vietnamese/MeTruyenCV.js",
+    "assets": {},
+    "contentWarning": 0,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
     "id": "metruyenhot.me",
     "name": "Mê Truyện Hot",
     "baseUrl": "https://metruyenhot.me",
     "lang": "Tiếng Việt",
     "version": "1.2.0",
     "url": "https://raw.githubusercontent.com/OWNER/SmartNovelAI-Plugins/main/plugins/vietnamese/MeTruyenHot.js",
+    "assets": {},
+    "contentWarning": 0,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "moetruyen.novel",
+    "name": "Moetruyen Novel",
+    "baseUrl": "https://moetruyen.net",
+    "lang": "Tiếng Việt",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/OWNER/SmartNovelAI-Plugins/main/plugins/vietnamese/MoetruyenNovel.js",
+    "assets": {},
+    "contentWarning": 0,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "sottruyen.com",
+    "name": "Sọt Truyện",
+    "baseUrl": "https://sottruyen.com",
+    "lang": "Tiếng Việt",
+    "version": "1.2.0",
+    "url": "https://raw.githubusercontent.com/OWNER/SmartNovelAI-Plugins/main/plugins/vietnamese/SotTruyen.js",
     "assets": {},
     "contentWarning": 0,
     "defaultContentType": "novel",

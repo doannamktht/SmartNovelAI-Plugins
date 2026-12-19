@@ -10,6 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import nodeCrypto from "node:crypto";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 
@@ -56,6 +57,9 @@ const NekoriApiShim = {
 };
 
 const NekoriUtilsShim = {
+  Buffer,
+  NodeCrypto: nodeCrypto,
+  crypto: nodeCrypto,
   cleanHtml: (h) => String(h || "").replace(/<script[\s\S]*?<\/script>/gi, "").replace(/<style[\s\S]*?<\/style>/gi, ""),
   stripHtml: (h) => stripHtml(h),
   resolveUrl: NekoriApiShim.resolveUrl,
@@ -68,6 +72,12 @@ const NekoriUtilsShim = {
   getUserAgent: () => "Mozilla/5.0 (Linux; Android 15; SM-S948B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
   normalizeUrl: NekoriApiShim.resolveUrl,
   absUrl: NekoriApiShim.resolveUrl
+};
+
+const NodeHtmlMarkdownShim = {
+  NodeHtmlMarkdown: {
+    translate: (html) => stripHtml(html)
+  }
 };
 
 const NekoriCookieShim = {
@@ -96,6 +106,7 @@ function loadPluginFromFile(filePath) {
     if (name === "@nekori/api/plugin" || name.startsWith("@nekori/api")) return NekoriApiShim;
     if (name === "@nekori/utils" || name.startsWith("@nekori/utils")) return NekoriUtilsShim;
     if (name === "@nekori/cookie" || name.startsWith("@nekori/cookie")) return NekoriCookieShim;
+    if (name === "node-html-markdown") return NodeHtmlMarkdownShim;
     if (name === "cheerio") return cheerio;
     try {
       return req(path.resolve(ROOT, "..", "nekori-app", "js-runtime", "node_modules", name));
