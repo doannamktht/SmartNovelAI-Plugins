@@ -1,10 +1,10 @@
 # SmartNovelAI-Plugins — Trạng thái kiểm thử thực tế (Live Verified)
 
-- **Ngày cập nhật:** 2026-12-19T01:17:23.986Z
+- **Ngày cập nhật:** 2026-12-19T01:21:55.146Z
 - **Tổng nguồn đã kiểm thử thực tế:** 47
 - **Đạt kiểm thử & phát hành trong `plugins.min.json` (`LIVE_PASS`):** **19**
 - **Lỗi / Cloudflare / Trùng tên miền (chưa đưa vào `plugins.min.json`):** 28
-- **Base URL cấu hình trong `plugins.min.json`:** `https://raw.githubusercontent.com/OWNER/SmartNovelAI-Plugins/main`
+- **Base URL cấu hình trong `plugins.min.json`:** `https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main`
 
 ## 1. Nguồn ĐẠT kiểm thử thực tế (`LIVE_PASS` — Đã đưa vào `plugins.min.json`)
 
