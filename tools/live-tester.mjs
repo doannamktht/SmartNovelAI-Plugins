@@ -16,11 +16,10 @@ import { pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const RUNTIME_NM = path.resolve(ROOT, "..", "nekori-app", "js-runtime", "node_modules");
-const CHEERIO_PATH = path.join(RUNTIME_NM, "cheerio");
-const NEKORI_SDK_URL = pathToFileURL(path.join(RUNTIME_NM, "@nekori", "api", "dist", "sdk.js")).href;
 const req = createRequire(import.meta.url);
-const cheerio = req(CHEERIO_PATH);
-const RealNekoriSdk = await import(NEKORI_SDK_URL);
+const cheerio = fs.existsSync(path.join(RUNTIME_NM, "cheerio")) ? req(path.join(RUNTIME_NM, "cheerio")) : req("cheerio");
+const NEKORI_SDK_FILE = path.join(RUNTIME_NM, "@nekori", "api", "dist", "sdk.js");
+const RealNekoriSdk = fs.existsSync(NEKORI_SDK_FILE) ? await import(pathToFileURL(NEKORI_SDK_FILE).href) : {};
 
 const NekoriApiShim = {
   ...RealNekoriSdk,

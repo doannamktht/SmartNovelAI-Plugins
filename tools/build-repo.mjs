@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { pathToFileURL } from "node:url";
+import { auditPluginFile } from "./security-gate.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT_PLUGINS_DIR = path.join(ROOT, "plugins", "vietnamese");
@@ -120,18 +121,26 @@ async function main() {
     manifestPath: path.join(ROOT, "generated", "auto-onboard", "vi_novels_manifest.json")
   }));
 
+  const recoveredResults = loadJsonSafe(path.join(ROOT, "reports", "vi_recovered_live_test.json")).map((r) => ({
+    ...r,
+    origin: "SmartNovelAI Clean-Room Recovery (MIT)",
+    srcDir: path.join(ROOT, "generated", "vi-recovered"),
+    manifestPath: path.join(ROOT, "generated", "vi-recovered", "vi_novels_manifest.json")
+  }));
+
   const manifestByFile = new Map();
   for (const mPath of [
     path.join(ROOT, "upstream", "nekori-vi", "vi_novels_manifest.json"),
     path.join(ROOT, "generated", "vietnamese", "vi_novels_manifest.json"),
-    path.join(ROOT, "generated", "auto-onboard", "vi_novels_manifest.json")
+    path.join(ROOT, "generated", "auto-onboard", "vi_novels_manifest.json"),
+    path.join(ROOT, "generated", "vi-recovered", "vi_novels_manifest.json")
   ]) {
     for (const item of loadJsonSafe(mPath)) {
       manifestByFile.set(item.localFile, item);
     }
   }
 
-  const allResults = [...upstreamResults, ...generatedResults, ...autoResults];
+  const allResults = [...upstreamResults, ...generatedResults, ...autoResults, ...recoveredResults];
   const seenHosts = new Set();
   const seenExpHosts = new Set();
   const publishedCatalog = [];
@@ -147,8 +156,8 @@ async function main() {
   }
 
   for (const r of allResults) {
-    if (r.id === "vnexpress.net") {
-      failedRows.push({ ...r, status: "EXCLUDED_NON_NOVEL", reason: "News site, not novel" });
+    if (r.id === "vnexpress.net" || /cogiaothao|sex|vlxx|viet69|missav|hentai|pornhub|truyennung/i.test(`${r.id} ${r.baseUrl}`)) {
+      failedRows.push({ ...r, status: "EXCLUDED_POLICY", reason: "Non-novel or NSFW site excluded from Stable" });
       continue;
     }
     const host = normalizeHost(r.baseUrl);
@@ -160,6 +169,11 @@ async function main() {
       if (host) seenHosts.add(host);
 
       const srcFile = path.join(r.srcDir, r.file);
+      const sec = auditPluginFile(srcFile);
+      if (!sec.ok) {
+        failedRows.push({ ...r, status: "SECURITY_REJECTED", reason: sec.issues.join(", ") });
+        continue;
+      }
       const dstFile = path.join(OUT_PLUGINS_DIR, r.file);
       fs.copyFileSync(srcFile, dstFile);
 

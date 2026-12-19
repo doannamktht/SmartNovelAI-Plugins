@@ -1,0 +1,93 @@
+name: SmartNovelAI-Plugins Automated CI & Health Check
+
+on:
+  schedule:
+    # Weekly Sunday 02:00 UTC (09:00 ICT) — zero cost within GitHub Free tier
+    - cron: "0 2 * * 0"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/**"
+      - "experimental/**"
+      - "plugins.min.json"
+      - "tools/**"
+      - "configs/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-security-gate:
+    name: Security Gate & Catalog Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout SmartNovelAI-Plugins
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Static Security Gate on Stable Plugins
+        run: node tools/security-gate.mjs plugins/vietnamese
+
+      - name: Validate Official Catalog Schema (plugins.min.json)
+        run: node tools/validate-catalog.mjs plugins.min.json
+
+      - name: Validate Experimental Catalog Schema
+        run: node tools/validate-catalog.mjs experimental/plugins.min.json
+
+      - name: Verify All Published Plugin & Icon Files Exist Locally
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            for (const f of ["plugins.min.json", "experimental/plugins.min.json"]) {
+              const list = JSON.parse(fs.readFileSync(f, "utf8"));
+              for (const item of list) {
+                const urlPath = new URL(item.url).pathname.split("/main/")[1];
+                const iconPath = new URL(item.assets.iconUrl).pathname.split("/main/")[1];
+                if (!urlPath || !fs.existsSync(urlPath)) throw new Error("Missing plugin file: " + urlPath);
+                if (!iconPath || !fs.existsSync(iconPath)) throw new Error("Missing icon file: " + iconPath);
+              }
+              console.log("FILE_INTEGRITY_PASS:", f, list.length, "entries");
+            }
+          '
+
+  live-health-report:
+    name: Live Source Regression Check (Non-destructive)
+    runs-on: ubuntu-latest
+    needs: validate-and-security-gate
+    timeout-minutes: 15
+    steps:
+      - name: Checkout SmartNovelAI-Plugins
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install cheerio for live tester
+        run: npm install --no-save cheerio
+
+      - name: Run Live Regression Check on Stable Plugins
+        continue-on-error: true
+        run: node tools/live-tester.mjs plugins/vietnamese reports/ci_stable_regression.json
+
+      - name: Publish Health Summary
+        if: always()
+        run: |
+          node -e '
+            const fs = require("fs");
+            const p = "reports/ci_stable_regression.json";
+            if (!fs.existsSync(p)) process.exit(0);
+            const res = JSON.parse(fs.readFileSync(p, "utf8"));
+            const pass = res.filter(r => r.status === "LIVE_PASS");
+            const fail = res.filter(r => r.status !== "LIVE_PASS");
+            console.log(`CI_LIVE_SUMMARY: ${pass.length}/${res.length} LIVE_PASS, ${fail.length} FAILED`);
+            for (const f of fail) console.log(`  [QUARANTINE_CANDIDATE] ${f.id}: ${f.status} (${f.reason})`);
+          '

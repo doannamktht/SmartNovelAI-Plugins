@@ -112,6 +112,20 @@
     "apiVersion": 3
   },
   {
+    "id": "sn.medoctruyenchu.net",
+    "name": "Mê Đọc Truyện Chữ",
+    "baseUrl": "https://medoctruyenchu.net",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/sn_medoctruyenchu_net.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/sn.medoctruyenchu.net.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
     "id": "metruyenhot.me",
     "name": "Mê Truyện Hot",
     "baseUrl": "https://metruyenhot.me",
@@ -246,6 +260,34 @@
     "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/TruyenFullMoi.js",
     "assets": {
       "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/truyenfullmoi.net.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "sn.truyenhoan.com",
+    "name": "Truyện Hoàn",
+    "baseUrl": "https://truyenhoan.com",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/sn_truyenhoan_com.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/sn.truyenhoan.com.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "sn.truyenmo.one",
+    "name": "Truyện Mơ",
+    "baseUrl": "https://truyenmo.one",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/sn_truyenmo_one.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/sn.truyenmo.one.png"
     },
     "contentWarning": 1,
     "defaultContentType": "novel",
