@@ -1,9 +1,9 @@
 # SmartNovelAI-Plugins — Trạng thái kiểm thử thực tế (Live Verified)
 
-- **Ngày cập nhật:** 2026-12-19T03:24:51.559Z
-- **Tổng nguồn đã kiểm thử thực tế:** 126
-- **Đạt kiểm thử & phát hành trong `plugins.min.json` (`LIVE_PASS`):** **25**
-- **Lỗi / Cloudflare / Trùng tên miền (chưa đưa vào `plugins.min.json`):** 101
+- **Ngày cập nhật:** 2026-12-19T12:06:17.023Z
+- **Tổng nguồn đã kiểm thử thực tế:** 169
+- **Đạt kiểm thử & phát hành trong `plugins.min.json` (`LIVE_PASS`):** **34**
+- **Lỗi / Cloudflare / Trùng tên miền (chưa đưa vào `plugins.min.json`):** 135
 - **Base URL cấu hình trong `plugins.min.json`:** `https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main`
 
 ## 1. Nguồn ĐẠT kiểm thử thực tế (`LIVE_PASS` — Đã đưa vào `plugins.min.json`)
@@ -36,6 +36,15 @@
 | `sn.medoctruyenchu.net` | Mê Đọc Truyện Chữ | https://medoctruyenchu.net | SmartNovelAI Clean-Room Recovery (MIT) | 17095 / 11700 | 1680ms | Cưa Nhầm Bạn Trai, Được Chồng Như Ý Full |
 | `sn.truyenhoan.com` | Truyện Hoàn | https://truyenhoan.com | SmartNovelAI Clean-Room Recovery (MIT) | 9736 / 11876 | 882ms | Con Đường Bá Chủ |
 | `sn.truyenmo.one` | Truyện Mơ | https://truyenmo.one | SmartNovelAI Clean-Room Recovery (MIT) | 7495 / 7348 | 1306ms | Nhất Phẩm Ngỗ Tác |
+| `vb.blhvip.vn` | Bàn Long | https://blhvip.vn | MIT vBook Auto-Converted (Qsang_vbook) | 8530 / 8092 | 3242ms | Nguyên Lai Ta Là Tu Tiên Đại Lão |
+| `vb.lilyhub.top` | LilyHub | https://www.lilyhub.top | MIT vBook Auto-Converted (Qsang_vbook) | 15255 / 17171 | 2608ms | Sau Khi Cùng Sư Nương Trải Qua Đêm Xuân |
+| `vb.metruyenchu.com.vn` | Mê Truyện Chữ | https://metruyenchu.com.vn | MIT vBook Auto-Converted (Qsang_vbook) | 14630 / 14613 | 95996ms | Lãng Tiên Kỳ Đàm |
+| `vb.metruyensangtac.vn` | Mê Truyện Sáng Tác | https://metruyensangtac.vn | MIT vBook Auto-Converted (Qsang_vbook) | 9641 / 9055 | 28050ms | Tiến Hóa Tại Vô Hạn Thế Giới |
+| `vb.mottruyen.app` | Mọt Truyện | https://mottruyen.app | MIT vBook Auto-Converted (Qsang_vbook) | 3546 / 3562 | 2889ms | VỨT BỎ TRA NAM TIỆN MUỘI, TÔI ÔM KHÔNG G |
+| `vb.sitruyencv.com` | Si Truyện CV | https://sitruyencv.com | MIT vBook Auto-Converted (Qsang_vbook) | 9475 / 8340 | 2583ms | Gia Hữu Tiên Thê Bất Đối Kình, Tha Dã Th |
+| `vb.tacgiaviet.com` | TacGiaViet | https://tacgiaviet.com | MIT vBook Auto-Converted (Qsang_vbook) | 5422 / 7848 | 1519ms | Tiếng Đàn Vô Thanh |
+| `vb.vivutruyen.net` | VivuTruyen | https://vivutruyen.net | MIT vBook Auto-Converted (Qsang_vbook) | 4741 / 4765 | 2143ms | Năm Hào Tiền Sinh Hoạt |
+| `vb.ztruyen.vn` | ZTruyen | https://ztruyen.vn | MIT vBook Auto-Converted (Qsang_vbook) | 7185 / 7196 | 5741ms | Xuyên Thành Vợ Phản Diện, Cả Nhà Đều Ngh |
 
 ## 2. Nguồn KHÔNG ĐẠT kiểm thử (Chưa phát hành — Cần xử lý hoặc bị Cloudflare/Chết site)
 
@@ -142,3 +151,37 @@
 | `sn.ww17.xinyushuwu2.com` | xinyushuwu | https://ww17.xinyushuwu2.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
 | `sn.ww19.tsumino.com` | TsuMiNo | http://ww19.tsumino.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
 | `sn.x.sextoico.blog` | Setoico | https://x.sextoico.blog | `EXCLUDED_POLICY` | Non-novel or NSFW site excluded from Stable |
+| `vb.apptruyenchu.pro` | App Truyện Chữ | https://apptruyenchu.pro | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.aztruyen.top` | AzTruyen | https://aztruyen.top | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.docln.sbs` | DocLN | https://docln.sbs | `CHECKPOINT_CF` | Checkpoint / Cloudflare required |
+| `vb.isach.info` | iSach | https://isach.info | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.lacatruyen.site` | La Cà Truyện | https://lacatruyen.site | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.medoctruyen.vn` | Mê Đọc Truyện | https://medoctruyen.vn | `NEXT_CH_FAIL` | ch2Chars=0, viRatio=0.0%, samePrefix=false |
+| `vb.metruyenchu.org` | Mê Truyện Chữ Org | https://metruyenchu.org | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.metruyenhotvn.com` | Mê Truyện Hot VN | https://metruyenhotvn.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.mongtruyen.com` | MongTruyen | https://mongtruyen.com | `NO_CHAPTERS` | Details returned 0 chapters |
+| `vb.quykhu.com` | QuyKhu | https://quykhu.com | `ERROR` | cacheStorage is not defined |
+| `vb.sachhayonline.com` | Sách Hay Online | https://www.sachhayonline.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.sstruyen.net` | SS Truyện | https://sstruyen.net | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.storya.click` | Storya | https://storya.click | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.tangthuvien.org` | Tang Thu Vien | https://tangthuvien.org | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.tiemtruyenchu.cloud` | TiemtruyenchuVIP | https://tiemtruyenchu.cloud | `CHECKPOINT_CF` | Checkpoint / Cloudflare required |
+| `vb.tienvuc.blog` | Tiên Vực | https://tienvuc.blog | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.trichtinhlau.com` | TrichTinhLau | https://trichtinhlau.com | `CHECKPOINT_CF` | Checkpoint / Cloudflare required |
+| `vb.truyen247.pro` | Truyen247 | https://truyen247.pro | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.truyen4u.com` | Truyen4u | https://truyen4u.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.truyenc.net` | TruyenC | https://truyenc.net | `NO_CHAPTERS` | Details returned 0 chapters |
+| `vb.truyenchu.net` | TruyenChu | https://truyenchu.net | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.truyendich.space` | TruyenDich.AI | https://truyendich.space | `NO_ITEMS` | search_err: fetch failed |
+| `vb.truyenfull.link` | Truyện Full | https://truyenfull.link | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.truyenhay.com` | Truyện Hay | https://truyenhay.com | `NO_ITEMS` | search_err: fetch failed |
+| `vb.truyenhdc.com` | TruyệnHD | https://truyenhdc.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.truyenhoangdung.xyz` | Truyện Hoàng Dung | https://truyenhoangdung.xyz | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.truyenkimdung.net` | Truyện Kim Dung | https://truyenkimdung.net | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.tutien.pro` | TruyenCv | https://tutien.pro | `CHECKPOINT_CF` | Checkpoint / Cloudflare required |
+| `vb.tvtruyen1.com` | TruyenTV | https://www.tvtruyen1.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.utruyen.com` | uTruyen | https://utruyen.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.vnthuquan.org` | Việt Nam Thư Quán | https://vnthuquan.org | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.webtruyendich.com` | Web Truyện Dịch | https://webtruyendich.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.wikicv.org` | Wiki Dịch | https://wikicv.org | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `vb.xtruyen.vn` | XTruyện | https://xtruyen.vn | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |

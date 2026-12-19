@@ -128,19 +128,27 @@ async function main() {
     manifestPath: path.join(ROOT, "generated", "vi-recovered", "vi_novels_manifest.json")
   }));
 
+  const mitConvertedResults = loadJsonSafe(path.join(ROOT, "reports", "mit_converted_live_test.json")).map((r) => ({
+    ...r,
+    origin: "MIT vBook Auto-Converted (Qsang_vbook)",
+    srcDir: path.join(ROOT, "generated", "mit-converted"),
+    manifestPath: path.join(ROOT, "generated", "mit-converted", "vi_novels_manifest.json")
+  }));
+
   const manifestByFile = new Map();
   for (const mPath of [
     path.join(ROOT, "upstream", "nekori-vi", "vi_novels_manifest.json"),
     path.join(ROOT, "generated", "vietnamese", "vi_novels_manifest.json"),
     path.join(ROOT, "generated", "auto-onboard", "vi_novels_manifest.json"),
-    path.join(ROOT, "generated", "vi-recovered", "vi_novels_manifest.json")
+    path.join(ROOT, "generated", "vi-recovered", "vi_novels_manifest.json"),
+    path.join(ROOT, "generated", "mit-converted", "vi_novels_manifest.json")
   ]) {
     for (const item of loadJsonSafe(mPath)) {
       manifestByFile.set(item.localFile, item);
     }
   }
 
-  const allResults = [...upstreamResults, ...generatedResults, ...autoResults, ...recoveredResults];
+  const allResults = [...upstreamResults, ...generatedResults, ...autoResults, ...recoveredResults, ...mitConvertedResults];
   const seenHosts = new Set();
   const seenExpHosts = new Set();
   const publishedCatalog = [];

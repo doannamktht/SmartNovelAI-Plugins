@@ -28,6 +28,20 @@
     "apiVersion": 3
   },
   {
+    "id": "vb.blhvip.vn",
+    "name": "Bàn Long",
+    "baseUrl": "https://blhvip.vn",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/vb_blhvip_vn.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/vb.blhvip.vn.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
     "id": "sn.wetruyen.com",
     "name": "D Truyện",
     "baseUrl": "https://wetruyen.com",
@@ -84,6 +98,20 @@
     "apiVersion": 3
   },
   {
+    "id": "vb.lilyhub.top",
+    "name": "LilyHub",
+    "baseUrl": "https://www.lilyhub.top",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/vb_lilyhub_top.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/vb.lilyhub.top.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
     "id": "lmvn.com",
     "name": "LMVN",
     "baseUrl": "https://lmvn.com/truyen",
@@ -126,6 +154,20 @@
     "apiVersion": 3
   },
   {
+    "id": "vb.metruyenchu.com.vn",
+    "name": "Mê Truyện Chữ",
+    "baseUrl": "https://metruyenchu.com.vn",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/vb_metruyenchu_com_vn.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/vb.metruyenchu.com.vn.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
     "id": "metruyenhot.me",
     "name": "Mê Truyện Hot",
     "baseUrl": "https://metruyenhot.me",
@@ -134,6 +176,20 @@
     "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/MeTruyenHot.js",
     "assets": {
       "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/metruyenhot.me.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "vb.metruyensangtac.vn",
+    "name": "Mê Truyện Sáng Tác",
+    "baseUrl": "https://metruyensangtac.vn",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/vb_metruyensangtac_vn.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/vb.metruyensangtac.vn.png"
     },
     "contentWarning": 1,
     "defaultContentType": "novel",
@@ -154,6 +210,34 @@
     "apiVersion": 3
   },
   {
+    "id": "vb.mottruyen.app",
+    "name": "Mọt Truyện",
+    "baseUrl": "https://mottruyen.app",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/vb_mottruyen_app.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/vb.mottruyen.app.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "vb.sitruyencv.com",
+    "name": "Si Truyện CV",
+    "baseUrl": "https://sitruyencv.com",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/vb_sitruyencv_com.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/vb.sitruyencv.com.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
     "id": "sottruyen.com",
     "name": "Sọt Truyện",
     "baseUrl": "https://sottruyen.com",
@@ -162,6 +246,20 @@
     "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/SotTruyen.js",
     "assets": {
       "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/sottruyen.com.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "vb.tacgiaviet.com",
+    "name": "TacGiaViet",
+    "baseUrl": "https://tacgiaviet.com",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/vb_tacgiaviet_com.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/vb.tacgiaviet.com.png"
     },
     "contentWarning": 1,
     "defaultContentType": "novel",
@@ -322,6 +420,20 @@
     "apiVersion": 3
   },
   {
+    "id": "vb.vivutruyen.net",
+    "name": "VivuTruyen",
+    "baseUrl": "https://vivutruyen.net",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/vb_vivutruyen_net.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/vb.vivutruyen.net.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
     "id": "webnovel.vn",
     "name": "WebNovel.vn",
     "baseUrl": "https://webnovel.vn",
@@ -330,6 +442,20 @@
     "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/WebNovelVN.js",
     "assets": {
       "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/webnovel.vn.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "vb.ztruyen.vn",
+    "name": "ZTruyen",
+    "baseUrl": "https://ztruyen.vn",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/vb_ztruyen_vn.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/vb.ztruyen.vn.png"
     },
     "contentWarning": 1,
     "defaultContentType": "novel",

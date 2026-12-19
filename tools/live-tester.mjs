@@ -94,8 +94,19 @@ function stripHtml(html) {
   return cheerio.load(html).text().replace(/\s+/g, " ").trim();
 }
 
-function hasVietnamese(text) {
-  return /[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/i.test(text);
+function vietnameseDiacriticRatio(text) {
+  if (!text) return 0;
+  const matches = text.match(/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]/gi);
+  return (matches ? matches.length : 0) / Math.max(1, text.length);
+}
+
+function isErrorOrJunkPage(text) {
+  const low = text.toLowerCase();
+  if (/(404 not found|page not found|trang không tồn tại|không tìm thấy chương|access denied|just a moment|enable javascript and cookies)/i.test(low) && text.length < 1800) {
+    return true;
+  }
+  if (/[\uFFFD]{3,}/.test(text)) return true; // mojibake / broken encoding
+  return false;
 }
 
 function loadPluginFromFile(filePath) {
@@ -219,14 +230,21 @@ async function testOnePlugin(filePath, meta = {}) {
       return result;
     }
 
-    // Step 2: Novel Details + Chapter List
-    const targetNovel = items[0];
-    result.sampleNovel = targetNovel.title || targetNovel.path;
-    const details = await plugin.details({ ctx, path: targetNovel.path });
-    let chapters = details?.chapters || [];
-    if (!chapters.length && typeof plugin.getChapterPage === "function") {
-      const cp = await plugin.getChapterPage({ ctx, path: targetNovel.path, page: 1 });
-      chapters = cp?.chapters || [];
+    // Step 2: Novel Details + Chapter List (try up to 3 novels to find one with >= 2 chapters)
+    let chapters = [];
+    for (const candidate of items.slice(0, 3)) {
+      result.sampleNovel = candidate.title || candidate.path;
+      const details = await plugin.details({ ctx, path: candidate.path });
+      let chs = details?.chapters || [];
+      if (!chs.length && typeof plugin.getChapterPage === "function") {
+        const cp = await plugin.getChapterPage({ ctx, path: candidate.path, page: 1 });
+        chs = cp?.chapters || [];
+      }
+      if (chs.length >= 2) {
+        chapters = chs;
+        break;
+      }
+      if (chs.length > chapters.length) chapters = chs;
     }
     result.chapterCount = chapters.length;
     if (chapters.length < 1) {
@@ -242,26 +260,33 @@ async function testOnePlugin(filePath, meta = {}) {
       result.reason = ch1Res?.message || "Checkpoint / Cloudflare required";
       return result;
     }
-    const ch1Text = stripHtml(ch1Res?.html || "");
+    const ch1Html = ch1Res?.html || "";
+    const ch1Text = stripHtml(ch1Html);
     result.ch1Chars = ch1Text.length;
-    result.vietnameseOk = hasVietnamese(ch1Text);
+    const viRatio1 = vietnameseDiacriticRatio(ch1Text);
+    result.vietnameseOk = viRatio1 >= 0.04 && !isErrorOrJunkPage(ch1Text);
     result.ch1Preview = ch1Text.slice(0, 140);
-    if (ch1Text.length < 250 || !result.vietnameseOk) {
-      result.status = "CHAPTER_SHORT";
-      result.reason = `ch1Chars=${ch1Text.length}, vi=${result.vietnameseOk}`;
+    if (ch1Text.length < 600 || !result.vietnameseOk) {
+      result.status = "CHAPTER_QUALITY_FAIL";
+      result.reason = `ch1Chars=${ch1Text.length}, viRatio=${(viRatio1 * 100).toFixed(1)}%, junk=${isErrorOrJunkPage(ch1Text)}`;
       return result;
     }
 
-    // Step 4: Next Chapter (Chapter 2)
-    if (chapters.length >= 2) {
-      const ch2Res = await plugin.chapter({ ctx, path: chapters[1].path });
-      const ch2Text = stripHtml(ch2Res?.html || "");
-      result.ch2Chars = ch2Text.length;
-      if (ch2Text.length < 200 || ch2Text === ch1Text) {
-        result.status = "NEXT_CH_FAIL";
-        result.reason = `ch2Chars=${ch2Text.length}, sameAsCh1=${ch2Text === ch1Text}`;
-        return result;
-      }
+    // Step 4: Next Chapter (Chapter 2) — must be distinct & valid prose
+    if (chapters.length < 2) {
+      result.status = "SINGLE_CHAPTER_ONLY";
+      result.reason = "Fewer than 2 chapters available for next-chapter verification";
+      return result;
+    }
+    const ch2Res = await plugin.chapter({ ctx, path: chapters[1].path });
+    const ch2Text = stripHtml(ch2Res?.html || "");
+    result.ch2Chars = ch2Text.length;
+    const viRatio2 = vietnameseDiacriticRatio(ch2Text);
+    const samePrefix = ch1Text.slice(0, 200) === ch2Text.slice(0, 200);
+    if (ch2Text.length < 500 || viRatio2 < 0.04 || isErrorOrJunkPage(ch2Text) || samePrefix) {
+      result.status = "NEXT_CH_FAIL";
+      result.reason = `ch2Chars=${ch2Text.length}, viRatio=${(viRatio2 * 100).toFixed(1)}%, samePrefix=${samePrefix}`;
+      return result;
     }
 
     result.status = "LIVE_PASS";
