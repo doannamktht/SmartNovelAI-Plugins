@@ -13,8 +13,10 @@ import { pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT_PLUGINS_DIR = path.join(ROOT, "plugins", "vietnamese");
+const OUT_EXP_PLUGINS_DIR = path.join(ROOT, "experimental", "plugins");
 const OUT_ICONS_DIR = path.join(ROOT, "icons");
 fs.mkdirSync(OUT_PLUGINS_DIR, { recursive: true });
+fs.mkdirSync(OUT_EXP_PLUGINS_DIR, { recursive: true });
 fs.mkdirSync(OUT_ICONS_DIR, { recursive: true });
 
 // Minimal standards-compliant PNG generator (solid rounded-feel color tile with inner book stripe)
@@ -111,25 +113,37 @@ async function main() {
     manifestPath: path.join(ROOT, "generated", "vietnamese", "vi_novels_manifest.json")
   }));
 
+  const autoResults = loadJsonSafe(path.join(ROOT, "reports", "auto_onboard_live_test.json")).map((r) => ({
+    ...r,
+    origin: "SmartNovelAI Auto-Onboard (MIT)",
+    srcDir: path.join(ROOT, "generated", "auto-onboard"),
+    manifestPath: path.join(ROOT, "generated", "auto-onboard", "vi_novels_manifest.json")
+  }));
+
   const manifestByFile = new Map();
   for (const mPath of [
     path.join(ROOT, "upstream", "nekori-vi", "vi_novels_manifest.json"),
-    path.join(ROOT, "generated", "vietnamese", "vi_novels_manifest.json")
+    path.join(ROOT, "generated", "vietnamese", "vi_novels_manifest.json"),
+    path.join(ROOT, "generated", "auto-onboard", "vi_novels_manifest.json")
   ]) {
     for (const item of loadJsonSafe(mPath)) {
       manifestByFile.set(item.localFile, item);
     }
   }
 
-  const allResults = [...upstreamResults, ...generatedResults];
+  const allResults = [...upstreamResults, ...generatedResults, ...autoResults];
   const seenHosts = new Set();
+  const seenExpHosts = new Set();
   const publishedCatalog = [];
+  const experimentalCatalog = [];
   const passedRows = [];
   const failedRows = [];
 
   // Clear old published plugins before rebuilding cleanly
-  for (const f of fs.readdirSync(OUT_PLUGINS_DIR)) {
-    if (f.endsWith(".js")) fs.unlinkSync(path.join(OUT_PLUGINS_DIR, f));
+  for (const dir of [OUT_PLUGINS_DIR, OUT_EXP_PLUGINS_DIR]) {
+    for (const f of fs.readdirSync(dir)) {
+      if (f.endsWith(".js")) fs.unlinkSync(path.join(dir, f));
+    }
   }
 
   for (const r of allResults) {
@@ -184,27 +198,64 @@ async function main() {
       passedRows.push(r);
     } else {
       failedRows.push(r);
+      // Put valid upstream MIT Nekori V3 plugins that need WebView/CF into separate experimental catalog
+      if (
+        r.origin === "Nekori V3 (MIT)" &&
+        r.baseUrl &&
+        /^https?:\/\//i.test(r.baseUrl) &&
+        host &&
+        !seenHosts.has(host) &&
+        !seenExpHosts.has(host)
+      ) {
+        seenExpHosts.add(host);
+        const srcFile = path.join(r.srcDir, r.file);
+        const dstFile = path.join(OUT_EXP_PLUGINS_DIR, r.file);
+        if (fs.existsSync(srcFile)) {
+          fs.copyFileSync(srcFile, dstFile);
+          const iconFile = `${r.id.replace(/[^a-z0-9._-]/gi, "_")}.png`;
+          const iconPath = path.join(OUT_ICONS_DIR, iconFile);
+          if (!fs.existsSync(iconPath)) fs.writeFileSync(iconPath, createBadgePng(r.id));
+          const meta = manifestByFile.get(r.file) || {};
+          experimentalCatalog.push({
+            id: r.id,
+            name: `${r.name} [Thử nghiệm]`,
+            baseUrl: r.baseUrl,
+            lang: "Tiếng Việt",
+            version: meta.version || "1.0.0",
+            url: `${REPO_RAW_BASE}/experimental/plugins/${r.file}`,
+            assets: { iconUrl: `${REPO_RAW_BASE}/icons/${iconFile}` },
+            contentWarning: typeof meta.contentWarning === "number" ? meta.contentWarning : 1,
+            defaultContentType: "novel",
+            apiVersion: 3
+          });
+        }
+      }
     }
   }
 
   // Sort alphabetically by name
   publishedCatalog.sort((a, b) => a.name.localeCompare(b.name, "vi"));
+  experimentalCatalog.sort((a, b) => a.name.localeCompare(b.name, "vi"));
 
-  // Hard gate: validate every single entry with SmartNovelAI's own @nekori/api validator
+  // Hard gate: validate EVERY entry in BOTH official & experimental catalogs with SmartNovelAI's @nekori/api validator
   const validationJs = path.resolve(
     ROOT, "..", "nekori-app", "js-runtime", "node_modules", "@nekori", "api", "dist", "catalog", "validation.js"
   );
   if (fs.existsSync(validationJs)) {
     const { catalogEntry } = await import(pathToFileURL(validationJs).href);
-    for (let i = 0; i < publishedCatalog.length; i++) {
-      const normalized = catalogEntry(publishedCatalog[i], false);
-      catalogEntry(normalized, true);
+    for (const list of [publishedCatalog, experimentalCatalog]) {
+      for (let i = 0; i < list.length; i++) {
+        const normalized = catalogEntry(list[i], false);
+        catalogEntry(normalized, true);
+      }
     }
-    console.log(`CATALOG_PASS: ${publishedCatalog.length}/${publishedCatalog.length} entries validated against @nekori/api`);
+    console.log(`CATALOG_PASS: official=${publishedCatalog.length}/${publishedCatalog.length}, experimental=${experimentalCatalog.length}/${experimentalCatalog.length}`);
   }
 
   fs.writeFileSync(path.join(ROOT, "plugins.min.json"), JSON.stringify(publishedCatalog));
   fs.writeFileSync(path.join(ROOT, "plugins.json"), JSON.stringify(publishedCatalog, null, 2));
+  fs.writeFileSync(path.join(ROOT, "experimental", "plugins.min.json"), JSON.stringify(experimentalCatalog));
+  fs.writeFileSync(path.join(ROOT, "experimental", "plugins.json"), JSON.stringify(experimentalCatalog, null, 2));
 
   const md = [
     "# SmartNovelAI-Plugins — Trạng thái kiểm thử thực tế (Live Verified)",

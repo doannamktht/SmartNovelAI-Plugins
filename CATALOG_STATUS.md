@@ -1,9 +1,9 @@
 # SmartNovelAI-Plugins — Trạng thái kiểm thử thực tế (Live Verified)
 
-- **Ngày cập nhật:** 2026-12-19T02:32:26.436Z
-- **Tổng nguồn đã kiểm thử thực tế:** 47
-- **Đạt kiểm thử & phát hành trong `plugins.min.json` (`LIVE_PASS`):** **19**
-- **Lỗi / Cloudflare / Trùng tên miền (chưa đưa vào `plugins.min.json`):** 28
+- **Ngày cập nhật:** 2026-12-19T02:40:49.866Z
+- **Tổng nguồn đã kiểm thử thực tế:** 70
+- **Đạt kiểm thử & phát hành trong `plugins.min.json` (`LIVE_PASS`):** **22**
+- **Lỗi / Cloudflare / Trùng tên miền (chưa đưa vào `plugins.min.json`):** 48
 - **Base URL cấu hình trong `plugins.min.json`:** `https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main`
 
 ## 1. Nguồn ĐẠT kiểm thử thực tế (`LIVE_PASS` — Đã đưa vào `plugins.min.json`)
@@ -30,6 +30,9 @@
 | `vivutruyen.com` | ViVu Truyện | https://vivutruyen.com | Nekori V3 (MIT) | 12890 / 11882 | 2325ms | Tu Tiên Giới Tối Hậu Đích Đan Thuần |
 | `webnovel.vn` | WebNovel.vn | https://webnovel.vn | Nekori V3 (MIT) | 5933 / 5462 | 1072ms | Không Có Tiền Tu Tiên Cái Gì? |
 | `zuminovel` | ZumiNovel | https://zuminovel.com | Nekori V3 (MIT) | 3305 / 12242 | 1042ms | Làm Streamer Vì Hết Tiền Mua Mana |
+| `sn.kyhuyen.com` | Kỳ huyễn | https://kyhuyen.com | SmartNovelAI Auto-Onboard (MIT) | 8402 / 8804 | 2084ms | Bị Grindelwald Nhìn Trúng Ta Đi Hogwarts |
+| `sn.truyendich.vn` | truyendich.vn | https://truyendich.vn | SmartNovelAI Auto-Onboard (MIT) | 17251 / 10906 | 602ms | Kỷ Nguyên Hỗn Loạn: Vô Hạn Tiến Hóa Đỉnh |
+| `sn.wetruyen.com` | D Truyện | https://wetruyen.com | SmartNovelAI Auto-Onboard (MIT) | 9741 / 11884 | 991ms | Con Đường Bá Chủ |
 
 ## 2. Nguồn KHÔNG ĐẠT kiểm thử (Chưa phát hành — Cần xử lý hoặc bị Cloudflare/Chết site)
 
@@ -63,3 +66,23 @@
 | `smartnovel.truyenhdt.com` | Truyện HDT | https://truyenhdt.com | `NO_ITEMS` | search_err: fetch failed |
 | `smartnovel.truyenyy.vip` | Truyện YY | https://truyenyy.vip | `NO_ITEMS` | search_err: fetch failed |
 | `smartnovel.wetruyen.com` | WeTruyen (D Truyện) | https://wetruyen.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.android.lonoapp.net` | [APP] MTC | https://android.lonoapp.net | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.b.faloo.com` | bFaloo | https://b.faloo.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.dingdian666.com` | Dingdian 【顶点】 | https://www.dingdian666.com | `NO_CHAPTERS` | Details returned 0 chapters |
+| `sn.docsach24.co` | docsach24 | https://docsach24.co | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.docsach.info` | iSach | https://docsach.info | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.doctruyen14.biz` | Đọc Truyện 14 | https://doctruyen14.biz | `NO_CHAPTERS` | Details returned 0 chapters |
+| `sn.l2kimi.com` | Đọc Sách Hay | https://l2kimi.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.metruyenchu.co` | Mê truyện chữ chấm CO | https://metruyenchu.co | `CHECKPOINT_CF` | Không lấy được nội dung chương |
+| `sn.metruyenchu.com.vn` | Mê Truyện Chữ VN | https://metruyenchu.com.vn | `CHECKPOINT_CF` | Không lấy được nội dung chương |
+| `sn.nhatruyen.site` | nhatruyen | https://nhatruyen.site | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.novelbuddy.me` | Novel Buddy | https://novelbuddy.me | `ERROR` | HTTP 404 |
+| `sn.novest.me` | Novest | https://novest.me | `CHECKPOINT_CF` | Không lấy được nội dung chương |
+| `sn.quykhu.com` | Vozer | https://quykhu.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.quykiep.com` | QuyKiep | https://quykiep.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.sachhayonline.com` | SachHayOnline | https://www.sachhayonline.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.tadu.com` | Tadu (塔读) | https://www.tadu.com | `NO_CHAPTERS` | Details returned 0 chapters |
+| `sn.truyenchuth.com` | truyenchuth | https://truyenchuth.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.wap.ciweimao.com` | CiWeiMao 【刺猬猫】 | https://wap.ciweimao.com | `NO_CHAPTERS` | Details returned 0 chapters |
+| `sn.wuxiaworld.com` | Wuxia World | https://www.wuxiaworld.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |
+| `sn.ww19.tsumino.com` | TsuMiNo | http://ww19.tsumino.com | `NO_ITEMS` | Search & Homepage returned 0 items (likely CF or changed HTML) |

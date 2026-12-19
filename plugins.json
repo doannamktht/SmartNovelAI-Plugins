@@ -28,6 +28,20 @@
     "apiVersion": 3
   },
   {
+    "id": "sn.wetruyen.com",
+    "name": "D Truyện",
+    "baseUrl": "https://wetruyen.com",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/sn_wetruyen_com.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/sn.wetruyen.com.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
     "id": "khotruyen",
     "name": "KhoTruyen",
     "baseUrl": "https://khotruyen.site",
@@ -50,6 +64,20 @@
     "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/Khotruyenchu.js",
     "assets": {
       "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/khotruyenchu.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "sn.kyhuyen.com",
+    "name": "Kỳ huyễn",
+    "baseUrl": "https://kyhuyen.com",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/sn_kyhuyen_com.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/sn.kyhuyen.com.png"
     },
     "contentWarning": 1,
     "defaultContentType": "novel",
@@ -148,6 +176,20 @@
     "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/TruyenCV.js",
     "assets": {
       "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/truyencv.io.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "sn.truyendich.vn",
+    "name": "truyendich.vn",
+    "baseUrl": "https://truyendich.vn",
+    "lang": "Tiếng Việt",
+    "version": "1.0.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/plugins/vietnamese/sn_truyendich_vn.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/sn.truyendich.vn.png"
     },
     "contentWarning": 1,
     "defaultContentType": "novel",

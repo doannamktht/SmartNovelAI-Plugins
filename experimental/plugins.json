@@ -1,0 +1,240 @@
+[
+  {
+    "id": "doctruyen14",
+    "name": "DocTruyen14 [Thử nghiệm]",
+    "baseUrl": "https://doctruyen14.net",
+    "lang": "Tiếng Việt",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/DocTruyen14.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/doctruyen14.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "doctruyenln",
+    "name": "DocTruyenLN [Thử nghiệm]",
+    "baseUrl": "https://quykiep.com",
+    "lang": "Tiếng Việt",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/DocTruyenLN.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/doctruyenln.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "ln.hako.vn",
+    "name": "Hako Novel [Thử nghiệm]",
+    "baseUrl": "https://ln.hako.vn",
+    "lang": "Tiếng Việt",
+    "version": "1.4.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/LNHako.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/ln.hako.vn.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "jukanovel",
+    "name": "JukaNovel [Thử nghiệm]",
+    "baseUrl": "https://sangtacviet.online",
+    "lang": "Tiếng Việt",
+    "version": "1.2.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/JukaNovel.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/jukanovel.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "lnkuro",
+    "name": "LNKuro [Thử nghiệm]",
+    "baseUrl": "https://lnkuro.top",
+    "lang": "Tiếng Việt",
+    "version": "1.2.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/LNKuro.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/lnkuro.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "luvevaland.co",
+    "name": "Luvevaland [Thử nghiệm]",
+    "baseUrl": "https://luvevalandn1.co",
+    "lang": "Tiếng Việt",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/Luvevaland.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/luvevaland.co.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "metruyenhotvn",
+    "name": "Mê Truyện Hot VN [Thử nghiệm]",
+    "baseUrl": "https://metruyenhot.fit",
+    "lang": "Tiếng Việt",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/MeTruyenHotVN.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/metruyenhotvn.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "mottruyen.com.vn",
+    "name": "Mọt Truyện [Thử nghiệm]",
+    "baseUrl": "https://mottruyen.com.vn",
+    "lang": "Tiếng Việt",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/MotTruyen.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/mottruyen.com.vn.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "nubeetruyen",
+    "name": "Nubee Truyện [Thử nghiệm]",
+    "baseUrl": "https://nubeetruyen.com",
+    "lang": "Tiếng Việt",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/NubeeTruyen.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/nubeetruyen.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "sangtacviet",
+    "name": "Sáng Tác Việt [Thử nghiệm]",
+    "baseUrl": "https://sangtacviet.app",
+    "lang": "Tiếng Việt",
+    "version": "1.2.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/SangTacViet.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/sangtacviet.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "storya.click",
+    "name": "Storya [Thử nghiệm]",
+    "baseUrl": "https://storya.click",
+    "lang": "Tiếng Việt",
+    "version": "1.2.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/Storya.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/storya.click.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "tomatomtl",
+    "name": "TomatoMTL [Thử nghiệm]",
+    "baseUrl": "https://tomatomtl.com",
+    "lang": "Tiếng Việt",
+    "version": "1.2.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/TomatoMTL.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/tomatomtl.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "toomva.com",
+    "name": "Toomva [Thử nghiệm]",
+    "baseUrl": "https://toomva.com",
+    "lang": "Tiếng Việt",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/Toomva.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/toomva.com.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "truyen4u.com",
+    "name": "Truyen4U [Thử nghiệm]",
+    "baseUrl": "https://truyen4u.com",
+    "lang": "Tiếng Việt",
+    "version": "1.2.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/Truyen4U.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/truyen4u.com.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "truyendich.space",
+    "name": "Truyện Dịch AI [Thử nghiệm]",
+    "baseUrl": "https://truyendich.space",
+    "lang": "Tiếng Việt",
+    "version": "1.2.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/TruyenDich.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/truyendich.space.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "twkan.com",
+    "name": "Twkan [Thử nghiệm]",
+    "baseUrl": "https://twkan.com",
+    "lang": "Tiếng Việt",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/Twkan.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/twkan.com.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  },
+  {
+    "id": "wattpad",
+    "name": "Wattpad [Thử nghiệm]",
+    "baseUrl": "https://www.wattpad.com",
+    "lang": "Tiếng Việt",
+    "version": "1.1.0",
+    "url": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/experimental/plugins/Wattpad.js",
+    "assets": {
+      "iconUrl": "https://raw.githubusercontent.com/doannamktht/SmartNovelAI-Plugins/main/icons/wattpad.png"
+    },
+    "contentWarning": 1,
+    "defaultContentType": "novel",
+    "apiVersion": 3
+  }
+]
