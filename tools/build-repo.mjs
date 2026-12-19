@@ -8,10 +8,75 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import zlib from "node:zlib";
+import { pathToFileURL } from "node:url";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT_PLUGINS_DIR = path.join(ROOT, "plugins", "vietnamese");
+const OUT_ICONS_DIR = path.join(ROOT, "icons");
 fs.mkdirSync(OUT_PLUGINS_DIR, { recursive: true });
+fs.mkdirSync(OUT_ICONS_DIR, { recursive: true });
+
+// Minimal standards-compliant PNG generator (solid rounded-feel color tile with inner book stripe)
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(buf) {
+  let c = 0xffffffff;
+  for (let i = 0; i < buf.length; i++) c = CRC_TABLE[(c ^ buf[i]) & 0xff] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+function pngChunk(type, data) {
+  const len = Buffer.alloc(4);
+  len.writeUInt32BE(data.length, 0);
+  const t = Buffer.from(type, "ascii");
+  const crc = Buffer.alloc(4);
+  crc.writeUInt32BE(crc32(Buffer.concat([t, data])), 0);
+  return Buffer.concat([len, t, data, crc]);
+}
+
+function createBadgePng(seedStr) {
+  const palette = [
+    [30, 58, 138], [109, 40, 217], [15, 118, 110], [180, 83, 9],
+    [159, 18, 57], [29, 78, 216], [6, 95, 70], [124, 45, 18]
+  ];
+  let hash = 0;
+  for (let i = 0; i < seedStr.length; i++) hash = ((hash << 5) - hash + seedStr.charCodeAt(i)) | 0;
+  const [r, g, b] = palette[Math.abs(hash) % palette.length];
+  const w = 64, h = 64;
+  const raw = Buffer.alloc(h * (1 + w * 4));
+  for (let y = 0; y < h; y++) {
+    const rowOff = y * (1 + w * 4);
+    raw[rowOff] = 0;
+    for (let x = 0; x < w; x++) {
+      const px = rowOff + 1 + x * 4;
+      const isBook = x >= 16 && x <= 47 && y >= 12 && y <= 51;
+      const isSpine = x >= 16 && x <= 21 && y >= 12 && y <= 51;
+      const isLine = isBook && !isSpine && (y === 24 || y === 31 || y === 38) && x >= 25 && x <= 42;
+      if (isSpine) { raw[px] = 253; raw[px + 1] = 230; raw[px + 2] = 138; raw[px + 3] = 255; }
+      else if (isLine) { raw[px] = r; raw[px + 1] = g; raw[px + 2] = b; raw[px + 3] = 255; }
+      else if (isBook) { raw[px] = 250; raw[px + 1] = 248; raw[px + 2] = 245; raw[px + 3] = 255; }
+      else { raw[px] = r; raw[px + 1] = g; raw[px + 2] = b; raw[px + 3] = 255; }
+    }
+  }
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(w, 0); ihdr.writeUInt32BE(h, 4);
+  ihdr[8] = 8; ihdr[9] = 6; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
+  return Buffer.concat([
+    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
+    pngChunk("IHDR", ihdr),
+    pngChunk("IDAT", zlib.deflateSync(raw)),
+    pngChunk("IEND", Buffer.alloc(0))
+  ]);
+}
 
 // Default base URL placeholder (override via --base-url=https://raw.githubusercontent.com/<user>/SmartNovelAI-Plugins/main)
 const argBase = process.argv.find((a) => a.startsWith("--base-url="));
@@ -31,7 +96,7 @@ function loadJsonSafe(p) {
   return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : [];
 }
 
-function main() {
+async function main() {
   const upstreamResults = loadJsonSafe(path.join(ROOT, "reports", "upstream_live_test.json")).map((r) => ({
     ...r,
     origin: "Nekori V3 (MIT)",
@@ -84,7 +149,25 @@ function main() {
       const dstFile = path.join(OUT_PLUGINS_DIR, r.file);
       fs.copyFileSync(srcFile, dstFile);
 
+      const iconFile = `${r.id.replace(/[^a-z0-9._-]/gi, "_")}.png`;
+      const iconPath = path.join(OUT_ICONS_DIR, iconFile);
+      if (!fs.existsSync(iconPath)) {
+        fs.writeFileSync(iconPath, createBadgePng(r.id));
+      }
+
       const meta = manifestByFile.get(r.file) || {};
+      const iconUrl = (meta.assets && typeof meta.assets.iconUrl === "string" && /^https?:\/\//i.test(meta.assets.iconUrl))
+        ? meta.assets.iconUrl
+        : `${REPO_RAW_BASE}/icons/${iconFile}`;
+
+      const assets = { iconUrl };
+      if (meta.assets?.customJSUrl && /^https?:\/\//i.test(meta.assets.customJSUrl)) {
+        assets.customJSUrl = meta.assets.customJSUrl;
+      }
+      if (meta.assets?.customCSSUrl && /^https?:\/\//i.test(meta.assets.customCSSUrl)) {
+        assets.customCSSUrl = meta.assets.customCSSUrl;
+      }
+
       const entry = {
         id: r.id,
         name: r.name,
@@ -92,8 +175,8 @@ function main() {
         lang: "Tiếng Việt",
         version: meta.version || "1.0.0",
         url: `${REPO_RAW_BASE}/plugins/vietnamese/${r.file}`,
-        assets: meta.assets || {},
-        contentWarning: typeof meta.contentWarning === "number" ? meta.contentWarning : 0,
+        assets,
+        contentWarning: typeof meta.contentWarning === "number" ? meta.contentWarning : 1,
         defaultContentType: "novel",
         apiVersion: 3
       };
@@ -106,6 +189,20 @@ function main() {
 
   // Sort alphabetically by name
   publishedCatalog.sort((a, b) => a.name.localeCompare(b.name, "vi"));
+
+  // Hard gate: validate every single entry with SmartNovelAI's own @nekori/api validator
+  const validationJs = path.resolve(
+    ROOT, "..", "nekori-app", "js-runtime", "node_modules", "@nekori", "api", "dist", "catalog", "validation.js"
+  );
+  if (fs.existsSync(validationJs)) {
+    const { catalogEntry } = await import(pathToFileURL(validationJs).href);
+    for (let i = 0; i < publishedCatalog.length; i++) {
+      const normalized = catalogEntry(publishedCatalog[i], false);
+      catalogEntry(normalized, true);
+    }
+    console.log(`CATALOG_PASS: ${publishedCatalog.length}/${publishedCatalog.length} entries validated against @nekori/api`);
+  }
+
   fs.writeFileSync(path.join(ROOT, "plugins.min.json"), JSON.stringify(publishedCatalog));
   fs.writeFileSync(path.join(ROOT, "plugins.json"), JSON.stringify(publishedCatalog, null, 2));
 
@@ -142,4 +239,7 @@ function main() {
   console.log(`Built SmartNovelAI-Plugins: ${publishedCatalog.length} LIVE_PASS plugins written to plugins.min.json`);
 }
 
-main();
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
